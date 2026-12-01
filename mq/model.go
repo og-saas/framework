@@ -88,6 +88,7 @@ type GameBetRecordNotify struct {
 
 	RecordId     int64  `json:"record_id,omitempty"`     // 投注记录表主键id
 	ConvertRatio string `json:"convert_ratio,omitempty"` // 转换比例
+	FeeRate string `json:"fee_rate"` // 厂商服务费率
 }
 
 // RechargeOrderNotify 充值订单通知
@@ -150,6 +151,7 @@ type AgentBetRebatNotify struct {
 	ConvertRatio   string `json:"convert_ratio,omitempty"`    // 转换比例
 	GameId         int64  `json:"game_id,omitempty"`          // 游戏id
 	GamePlatformId int64  `json:"game_platform_id,omitempty"` // 游戏平台id
+	FeeRate string `json:"fee_rate"` // 厂商服务费率
 }
 
 // UserRegisterNotify 用户注册通知

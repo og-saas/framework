@@ -30,7 +30,11 @@ func RewardSubCategoryToTransactionSubCategory(subCategory commonv1.RewardSubCat
 		return commonv1.TransactionSubCategory_ACTIVITY_VIP_RED_ENVELOPE
 	case commonv1.RewardSubCategory_REWARD_SUB_CONTINUOUS_RECHARGE:
 		return commonv1.TransactionSubCategory_ACTIVITY_CONTINUOUS_RECHARGE
-	case commonv1.RewardSubCategory_REWARD_SUB_AGENT_INVITE:
+	case commonv1.RewardSubCategory_REWARD_SUB_AGENT_INVITE,
+		commonv1.RewardSubCategory_REWARD_SUB_AGENT_CPA,
+		commonv1.RewardSubCategory_REWARD_SUB_AGENT_NEGATIVE_PROFIT,
+		commonv1.RewardSubCategory_REWARD_SUB_AGENT_GRADE_DIFF,
+		commonv1.RewardSubCategory_REWARD_SUB_AGENT_LEVEL_UPGRADE:
 		return commonv1.TransactionSubCategory_REBATE_RECEIVE
 	case commonv1.RewardSubCategory_REWARD_SUB_AGENT_FEE_DIRECT, commonv1.RewardSubCategory_REWARD_SUB_AGENT_FEE_INDIRECT:
 		return commonv1.TransactionSubCategory_REBATE_SEND

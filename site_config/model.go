@@ -293,3 +293,10 @@ type Config struct {
 type DefaultRechargeChannelConfig struct {
 	Strategy DefaultRechargeChannelType `json:"strategy"` // 模式
 }
+
+// NegativeProfitAgentAutoAuditConfig 代理负盈利佣金自动审核配置
+type NegativeProfitAgentAutoAuditConfig struct {
+	Enable    commonv1.Status `json:"enable"`     // 自动审核开关：1-开启，2-关闭
+	MinAmount decimal.Decimal `json:"min_amount"` // 单笔自动审核最小佣金金额，包含该值
+	MaxAmount decimal.Decimal `json:"max_amount"` // 单笔自动审核最大佣金金额，包含该值
+}

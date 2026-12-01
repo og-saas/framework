@@ -102,22 +102,23 @@ func NewPtbCoinFromDecimal(val decimal.Decimal) PtbCoin {
 type OrderPrefix string
 
 const (
-	DefaultOrder                 OrderPrefix = "OR"   // 默认订单
-	RechargeOrder                OrderPrefix = "RO"   // 充值订单
-	WithdrawOrder                OrderPrefix = "WO"   // 提现订单
-	OrderPrefixVip               OrderPrefix = "VIP"  // VIP奖励订单
-	OrderPrefixAgentInviteReward OrderPrefix = "AIRO" // 代理邀请奖励订单
-	OrderPrefixAgentRebate       OrderPrefix = "ARO"  // 代理返佣订单
-	OrderPrefixCurrencyConvert   OrderPrefix = "CO"   // 币种兑换订单
-	GameBet                      OrderPrefix = "GB"   // 游戏打码
-	TransferIn                   OrderPrefix = "TI"   // 转入操作【中台资金转入用户钱包】
-	TransferOut                  OrderPrefix = "TO"   // 转出操作【用户资金转入中台】
-	OrderPrefixActivity          OrderPrefix = "AO"   // 活动奖励订单
-	OrderPrefixJourney           OrderPrefix = "JY"   // 用户 Journey 奖励订单
-	OrderPrefixGameBet           OrderPrefix = "GB"   // 游戏投注
-	OrderPrefixGameSettle        OrderPrefix = "GS"   // 游戏结算
-	OrderPrefixGameAdjust        OrderPrefix = "GA"   // 游戏调整金额
-	OrderPrefixChannelSettlement OrderPrefix = "CS"   // 渠道结算订单
+	DefaultOrder                  OrderPrefix = "OR"   // 默认订单
+	RechargeOrder                 OrderPrefix = "RO"   // 充值订单
+	WithdrawOrder                 OrderPrefix = "WO"   // 提现订单
+	OrderPrefixVip                OrderPrefix = "VIP"  // VIP奖励订单
+	OrderPrefixAgentInviteReward  OrderPrefix = "AIRO" // 代理邀请奖励订单
+	OrderPrefixAgentRebate        OrderPrefix = "ARO"  // 代理返佣订单
+	OrderPrefixAgentUpgradeRebate OrderPrefix = "AUO"  // 代理升级订单
+	OrderPrefixCurrencyConvert    OrderPrefix = "CO"   // 币种兑换订单
+	GameBet                       OrderPrefix = "GB"   // 游戏打码
+	TransferIn                    OrderPrefix = "TI"   // 转入操作【中台资金转入用户钱包】
+	TransferOut                   OrderPrefix = "TO"   // 转出操作【用户资金转入中台】
+	OrderPrefixActivity           OrderPrefix = "AO"   // 活动奖励订单
+	OrderPrefixJourney            OrderPrefix = "JY"   // 用户 Journey 奖励订单
+	OrderPrefixGameBet            OrderPrefix = "GB"   // 游戏投注
+	OrderPrefixGameSettle         OrderPrefix = "GS"   // 游戏结算
+	OrderPrefixGameAdjust         OrderPrefix = "GA"   // 游戏调整金额
+	OrderPrefixChannelSettlement  OrderPrefix = "CS"   // 渠道结算订单
 )
 const (
 	// OpenTelemetry 标准字段名（推荐）
