@@ -50,7 +50,7 @@ func _() {
 	_ = x[ErrCodeWithdrawAccountUnavailable-10033]
 	_ = x[ErrCodeWithdrawAccountBound-10034]
 	_ = x[ErrCodeWithdrawBindPerfect-10035]
-	_ = x[ErrCodeWithdrawAccountFormatError-10037]
+	_ = x[ErrCodeWithdrawAccountFormatError-10036]
 	_ = x[ErrCodeGameEnterLogExists-20001]
 	_ = x[ErrCodeGameEnterBalanceNotEnough-20002]
 	_ = x[ErrCodeGamePlatformUnreachable-20003]
@@ -130,7 +130,7 @@ var _ErrCode_map = map[ErrCode]string{
 	10033: _ErrCode_name[608:634],
 	10034: _ErrCode_name[634:654],
 	10035: _ErrCode_name[654:673],
-	10037: _ErrCode_name[673:699],
+	10036: _ErrCode_name[673:699],
 	20001: _ErrCode_name[699:717],
 	20002: _ErrCode_name[717:742],
 	20003: _ErrCode_name[742:765],
