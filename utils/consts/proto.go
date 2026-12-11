@@ -30,14 +30,18 @@ func RewardSubCategoryToTransactionSubCategory(subCategory commonv1.RewardSubCat
 		return commonv1.TransactionSubCategory_ACTIVITY_VIP_RED_ENVELOPE
 	case commonv1.RewardSubCategory_REWARD_SUB_CONTINUOUS_RECHARGE:
 		return commonv1.TransactionSubCategory_ACTIVITY_CONTINUOUS_RECHARGE
-	case commonv1.RewardSubCategory_REWARD_SUB_AGENT_INVITE,
-		commonv1.RewardSubCategory_REWARD_SUB_AGENT_CPA,
-		commonv1.RewardSubCategory_REWARD_SUB_AGENT_NEGATIVE_PROFIT,
-		commonv1.RewardSubCategory_REWARD_SUB_AGENT_GRADE_DIFF,
-		commonv1.RewardSubCategory_REWARD_SUB_AGENT_LEVEL_UPGRADE:
+	case commonv1.RewardSubCategory_REWARD_SUB_AGENT_INVITE:
 		return commonv1.TransactionSubCategory_REBATE_RECEIVE
 	case commonv1.RewardSubCategory_REWARD_SUB_AGENT_FEE_DIRECT, commonv1.RewardSubCategory_REWARD_SUB_AGENT_FEE_INDIRECT:
 		return commonv1.TransactionSubCategory_REBATE_SEND
+	case commonv1.RewardSubCategory_REWARD_SUB_AGENT_CPA:
+		return commonv1.TransactionSubCategory_REBATE_AGENT_CPA
+	case commonv1.RewardSubCategory_REWARD_SUB_AGENT_NEGATIVE_PROFIT:
+		return commonv1.TransactionSubCategory_REBATE_AGENT_NEGATIVE_PROFIT
+	case commonv1.RewardSubCategory_REWARD_SUB_AGENT_GRADE_DIFF:
+		return commonv1.TransactionSubCategory_REBATE_AGENT_GRADE_DIFF
+	case commonv1.RewardSubCategory_REWARD_SUB_AGENT_LEVEL_UPGRADE:
+		return commonv1.TransactionSubCategory_REBATE_AGENT_LEVEL_UPGRADE
 	case commonv1.RewardSubCategory_REWARD_SUB_VIP_UPGRADE:
 		return commonv1.TransactionSubCategory_VIP_REWARD_UPGRADE_BONUS
 	case commonv1.RewardSubCategory_REWARD_SUB_VIP_WEEKLY:
@@ -70,10 +74,12 @@ func TransactionSubCategoryToTransactionCategory(subCategory commonv1.Transactio
 	case commonv1.TransactionSubCategory_FUND_SWITCHING_TRANSFER_IN,
 		commonv1.TransactionSubCategory_FUND_SWITCHING_TRANSFER_OUT:
 		return commonv1.TransactionCategory_FUND_SWITCHING
-	case commonv1.TransactionSubCategory_MEMBER_DEPOSIT_ONLINE:
+	case commonv1.TransactionSubCategory_MEMBER_DEPOSIT_ONLINE,
+		commonv1.TransactionSubCategory_MEMBER_DEPOSIT_MANUAL:
 		return commonv1.TransactionCategory_MEMBER_DEPOSIT
 	case commonv1.TransactionSubCategory_MEMBER_WITHDRAW_SUCCESS,
-		commonv1.TransactionSubCategory_MEMBER_WITHDRAW_REJECT:
+		commonv1.TransactionSubCategory_MEMBER_WITHDRAW_REJECT,
+		commonv1.TransactionSubCategory_MEMBER_WITHDRAW_FINISH:
 		return commonv1.TransactionCategory_MEMBER_WITHDRAW
 	case commonv1.TransactionSubCategory_FUND_CORRECTION_MANUAL_ADDITION,
 		commonv1.TransactionSubCategory_FUND_CORRECTION_MANUAL_DEDUCTION:
@@ -93,7 +99,11 @@ func TransactionSubCategoryToTransactionCategory(subCategory commonv1.Transactio
 		commonv1.TransactionSubCategory_ACTIVITY_CONTINUOUS_RECHARGE:
 		return commonv1.TransactionCategory_ACTIVITY
 	case commonv1.TransactionSubCategory_REBATE_SEND,
-		commonv1.TransactionSubCategory_REBATE_RECEIVE:
+		commonv1.TransactionSubCategory_REBATE_RECEIVE,
+		commonv1.TransactionSubCategory_REBATE_AGENT_CPA,
+		commonv1.TransactionSubCategory_REBATE_AGENT_NEGATIVE_PROFIT,
+		commonv1.TransactionSubCategory_REBATE_AGENT_GRADE_DIFF,
+		commonv1.TransactionSubCategory_REBATE_AGENT_LEVEL_UPGRADE:
 		return commonv1.TransactionCategory_REBATE
 	case commonv1.TransactionSubCategory_TASK_DAILY,
 		commonv1.TransactionSubCategory_TASK_WEEKLY,
@@ -109,6 +119,9 @@ func TransactionSubCategoryToTransactionCategory(subCategory commonv1.Transactio
 		commonv1.TransactionSubCategory_VIP_REWARD_WEEKLY_SALARY,
 		commonv1.TransactionSubCategory_VIP_REWARD_MONTHLY_SALARY:
 		return commonv1.TransactionCategory_VIP
+	case commonv1.TransactionSubCategory_CURRENCY_CONVERT_TRANSFER_IN,
+		commonv1.TransactionSubCategory_CURRENCY_CONVERT_TRANSFER_OUT:
+		return commonv1.TransactionCategory_CURRENCY_CONVERT
 	case commonv1.TransactionSubCategory_JOURNEY_REWARD:
 		return commonv1.TransactionCategory_JOURNEY
 	case commonv1.TransactionSubCategory_SYSTEM_DISPATCH_USER_FEEDBACK:
