@@ -50,6 +50,7 @@ func _() {
 	_ = x[ErrCodeWithdrawAccountUnavailable-10033]
 	_ = x[ErrCodeWithdrawAccountBound-10034]
 	_ = x[ErrCodeWithdrawBindPerfect-10035]
+	_ = x[ErrCodeWithdrawAccountFormatError-10037]
 	_ = x[ErrCodeGameEnterLogExists-20001]
 	_ = x[ErrCodeGameEnterBalanceNotEnough-20002]
 	_ = x[ErrCodeGamePlatformUnreachable-20003]
@@ -84,7 +85,7 @@ func _() {
 	_ = x[ErrCodeClaimRewardEndpointLimit-60014]
 }
 
-const _ErrCode_name = "SuccessFailParamErrorUnauthorizedForbiddenNotFoundServerInternalErrorServiceUnavailableUserNotExistsUserExistsUserPwdErrorHadBindErrorNotBindErrorRepeatUpdateErrorTemporaryTokenEmptyErrorTemporaryTokenInvalidErrorSelfHadBindErrorBindSameErrorUserAbnormalErrorThirdPartyAuthErrorNicknameTimeErrorMaxNumberErrorBalanceRetrievingErrorNicknameExistErrorOldPasswordErrorLoginLockedSetPinLockedFirstOldPinErrorSetPinLockedMaxWithdrawAccountNotExistsWithdrawAccountNotSetPinSetPinCaptchaNumErrorUserStatusForbiddenAccountFormatErrorCaptchaCoolingCaptchaDayLimitVerifyFailWarningRepeatCompleteErrorFeedbackDailyLimitWithdrawAccountUnavailableWithdrawAccountBoundWithdrawBindPerfectGameEnterLogExistsErrCodeGameEnterLogExistsGamePlatformUnreachableErrCodeGamePlatformUnavailableSportGameNotSetWithdrawBalanceNotEnoughWithdrawAmountOutOfRangeRechargeAmountOutOfChannelDayMaxWithdrawLockedWithdrawPinCheckErrorUserWithdrawForbiddenWithdrawLockedFirstWithdrawRechargeAmountLimitErrCodeInvalidPromotionCodeErrCodeBindParentNotAllowedErrCodeCaptchaErrHumanCheckEmptyErrErrHumanCheckFailedErrErrCodeActivityNotStartErrCodeActivityEndedErrCodeActivityClosedErrCodeRewardNotAvailableYetErrCodeRewardNotBelongToYouErrCodeRewardConditionNotMetErrCodeRewardNotClaimableErrCodeRewardExpiredErrCodeClaimRewardSmsLimitErrCodeClaimRewardEmailLimitErrCodeClaimRewardSameActivityTypeLimitErrCodeClaimRewardIPLimitErrCodeClaimRewardDeviceLimitErrCodeClaimRewardEndpointLimit"
+const _ErrCode_name = "SuccessFailParamErrorUnauthorizedForbiddenNotFoundServerInternalErrorServiceUnavailableUserNotExistsUserExistsUserPwdErrorHadBindErrorNotBindErrorRepeatUpdateErrorTemporaryTokenEmptyErrorTemporaryTokenInvalidErrorSelfHadBindErrorBindSameErrorUserAbnormalErrorThirdPartyAuthErrorNicknameTimeErrorMaxNumberErrorBalanceRetrievingErrorNicknameExistErrorOldPasswordErrorLoginLockedSetPinLockedFirstOldPinErrorSetPinLockedMaxWithdrawAccountNotExistsWithdrawAccountNotSetPinSetPinCaptchaNumErrorUserStatusForbiddenAccountFormatErrorCaptchaCoolingCaptchaDayLimitVerifyFailWarningRepeatCompleteErrorFeedbackDailyLimitWithdrawAccountUnavailableWithdrawAccountBoundWithdrawBindPerfectWithdrawAccountFormatErrorGameEnterLogExistsErrCodeGameEnterLogExistsGamePlatformUnreachableErrCodeGamePlatformUnavailableSportGameNotSetWithdrawBalanceNotEnoughWithdrawAmountOutOfRangeRechargeAmountOutOfChannelDayMaxWithdrawLockedWithdrawPinCheckErrorUserWithdrawForbiddenWithdrawLockedFirstWithdrawRechargeAmountLimitErrCodeInvalidPromotionCodeErrCodeBindParentNotAllowedErrCodeCaptchaErrHumanCheckEmptyErrErrHumanCheckFailedErrErrCodeActivityNotStartErrCodeActivityEndedErrCodeActivityClosedErrCodeRewardNotAvailableYetErrCodeRewardNotBelongToYouErrCodeRewardConditionNotMetErrCodeRewardNotClaimableErrCodeRewardExpiredErrCodeClaimRewardSmsLimitErrCodeClaimRewardEmailLimitErrCodeClaimRewardSameActivityTypeLimitErrCodeClaimRewardIPLimitErrCodeClaimRewardDeviceLimitErrCodeClaimRewardEndpointLimit"
 
 var _ErrCode_map = map[ErrCode]string{
 	0:     _ErrCode_name[0:7],
@@ -129,38 +130,39 @@ var _ErrCode_map = map[ErrCode]string{
 	10033: _ErrCode_name[608:634],
 	10034: _ErrCode_name[634:654],
 	10035: _ErrCode_name[654:673],
-	20001: _ErrCode_name[673:691],
-	20002: _ErrCode_name[691:716],
-	20003: _ErrCode_name[716:739],
-	20004: _ErrCode_name[739:769],
-	20005: _ErrCode_name[769:784],
-	30001: _ErrCode_name[784:808],
-	30002: _ErrCode_name[808:832],
-	30003: _ErrCode_name[832:864],
-	30004: _ErrCode_name[864:878],
-	30005: _ErrCode_name[878:899],
-	30006: _ErrCode_name[899:920],
-	30007: _ErrCode_name[920:939],
-	30008: _ErrCode_name[939:966],
-	40000: _ErrCode_name[966:993],
-	40001: _ErrCode_name[993:1020],
-	50001: _ErrCode_name[1020:1037],
-	50002: _ErrCode_name[1037:1055],
-	50003: _ErrCode_name[1055:1077],
-	60001: _ErrCode_name[1077:1100],
-	60002: _ErrCode_name[1100:1120],
-	60003: _ErrCode_name[1120:1141],
-	60004: _ErrCode_name[1141:1169],
-	60005: _ErrCode_name[1169:1196],
-	60006: _ErrCode_name[1196:1224],
-	60007: _ErrCode_name[1224:1249],
-	60008: _ErrCode_name[1249:1269],
-	60009: _ErrCode_name[1269:1295],
-	60010: _ErrCode_name[1295:1323],
-	60011: _ErrCode_name[1323:1362],
-	60012: _ErrCode_name[1362:1387],
-	60013: _ErrCode_name[1387:1416],
-	60014: _ErrCode_name[1416:1447],
+	10037: _ErrCode_name[673:699],
+	20001: _ErrCode_name[699:717],
+	20002: _ErrCode_name[717:742],
+	20003: _ErrCode_name[742:765],
+	20004: _ErrCode_name[765:795],
+	20005: _ErrCode_name[795:810],
+	30001: _ErrCode_name[810:834],
+	30002: _ErrCode_name[834:858],
+	30003: _ErrCode_name[858:890],
+	30004: _ErrCode_name[890:904],
+	30005: _ErrCode_name[904:925],
+	30006: _ErrCode_name[925:946],
+	30007: _ErrCode_name[946:965],
+	30008: _ErrCode_name[965:992],
+	40000: _ErrCode_name[992:1019],
+	40001: _ErrCode_name[1019:1046],
+	50001: _ErrCode_name[1046:1063],
+	50002: _ErrCode_name[1063:1081],
+	50003: _ErrCode_name[1081:1103],
+	60001: _ErrCode_name[1103:1126],
+	60002: _ErrCode_name[1126:1146],
+	60003: _ErrCode_name[1146:1167],
+	60004: _ErrCode_name[1167:1195],
+	60005: _ErrCode_name[1195:1222],
+	60006: _ErrCode_name[1222:1250],
+	60007: _ErrCode_name[1250:1275],
+	60008: _ErrCode_name[1275:1295],
+	60009: _ErrCode_name[1295:1321],
+	60010: _ErrCode_name[1321:1349],
+	60011: _ErrCode_name[1349:1388],
+	60012: _ErrCode_name[1388:1413],
+	60013: _ErrCode_name[1413:1442],
+	60014: _ErrCode_name[1442:1473],
 }
 
 func (i ErrCode) String() string {

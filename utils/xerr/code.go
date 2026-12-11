@@ -97,6 +97,8 @@ const (
 	ErrCodeWithdrawAccountBound ErrCode = 10034 // WithdrawAccountBound
 	// ErrCodeWithdrawBindPerfect 提款绑定信息完善
 	ErrCodeWithdrawBindPerfect ErrCode = 10035 // WithdrawBindPerfect
+	// ErrCodeWithdrawAccountFormatError 提款账号格式问题
+	ErrCodeWithdrawAccountFormatError ErrCode = 10037 // WithdrawAccountFormatError
 )
 
 // 游戏相关
