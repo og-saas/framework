@@ -112,6 +112,7 @@ const (
 	SiteConfigKeyUserWithdrawSetting              SiteConfigKey = "user_withdrawal_setting"                 // 用户提现设置
 	SiteConfigKeyDefaultRechargeChannel           SiteConfigKey = "recharge_default_payment_channel_config" // 充值默认支付通道开关配置
 	SiteConfigKeyWithdrawBindVerify               SiteConfigKey = "withdraw_bind_verify"                    // 提现绑定信息验证配置
+	SiteConfigKeyWithdrawPinConfig                SiteConfigKey = "withdraw_pin_config"                     // 提现密码配置
 	SiteConfigKeyNegativeAgentCommissionAutoAudit SiteConfigKey = "negative_agent_commission_auto_audit"    // 代理负佣金自动审核配置
 )
 

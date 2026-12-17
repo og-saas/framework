@@ -300,3 +300,28 @@ type NegativeProfitAgentAutoAuditConfig struct {
 	MinAmount decimal.Decimal `json:"min_amount"` // 单笔自动审核最小佣金金额，包含该值
 	MaxAmount decimal.Decimal `json:"max_amount"` // 单笔自动审核最大佣金金额，包含该值
 }
+
+// WithdrawPinConfig 提现PIN配置（站点配置 withdraw_pin_config）
+type WithdrawPinConfig struct {
+	MaxFailCount        int `json:"max_fail_count"`         // 最大失败次数
+	FirstLockFailCount  int `json:"first_lock_fail_count"`  // 首次锁定失败次数
+	FirstLockDuration   int `json:"first_lock_duration"`    // 首次锁定时间（秒）
+	MaxFailLockDuration int `json:"max_fail_lock_duration"` // 最大失败次数/提现锁定时间（小时）
+}
+
+// WithDefaults 填充默认配置
+func (c WithdrawPinConfig) WithDefaults() WithdrawPinConfig {
+	if c.MaxFailCount <= 0 {
+		c.MaxFailCount = 5
+	}
+	if c.FirstLockFailCount <= 0 {
+		c.FirstLockFailCount = 3
+	}
+	if c.FirstLockDuration <= 0 {
+		c.FirstLockDuration = 60
+	}
+	if c.MaxFailLockDuration <= 0 {
+		c.MaxFailLockDuration = 24
+	}
+	return c
+}
