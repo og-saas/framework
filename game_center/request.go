@@ -13,9 +13,16 @@ import (
 	"github.com/og-saas/framework/utils/xerr"
 )
 
+const XCurrencyCode string = "X-Currency-Code"
+
 func postRequest(ctx context.Context, config CenterConfig, reqURL, currency string, body any) (*resty.Response, error) {
+
+	conf := config.GetCurrencyConf(currency)
+	username, headers := brandHeader(conf.Username, currency)
+
 	resp, err := httpc.Do(ctx).
-		SetBasicAuth(config.GetCurrencyConf(currency).Username, config.GetCurrencyConf(currency).Password).
+		SetHeaders(headers).
+		SetBasicAuth(username, conf.Password).
 		SetBody(body).
 		Post(config.RequestURL + reqURL)
 	if err != nil {
@@ -32,9 +39,24 @@ func postRequest(ctx context.Context, config CenterConfig, reqURL, currency stri
 	return resp, nil
 }
 
+func brandHeader(username, currency string) (string, map[string]string) {
+	split := strings.Split(username, "@")
+	if len(split) != 2 {
+		return username, map[string]string{}
+	}
+	return split[1], map[string]string{
+		XCurrencyCode: currency,
+	}
+}
+
 func getRequest(ctx context.Context, config CenterConfig, reqURL, currency string, params url.Values) (*resty.Response, error) {
+
+	conf := config.GetCurrencyConf(currency)
+	username, headers := brandHeader(conf.Username, currency)
+
 	resp, err := httpc.Do(ctx).
-		SetBasicAuth(config.GetCurrencyConf(currency).Username, config.GetCurrencyConf(currency).Password).
+		SetHeaders(headers).
+		SetBasicAuth(username, conf.Password).
 		SetQueryParamsFromValues(params).
 		Get(config.RequestURL + reqURL)
 	if err != nil {
