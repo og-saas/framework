@@ -114,6 +114,7 @@ const (
 	SiteConfigKeyWithdrawBindVerify               SiteConfigKey = "withdraw_bind_verify"                    // 提现绑定信息验证配置
 	SiteConfigKeyWithdrawPinConfig                SiteConfigKey = "withdraw_pin_config"                     // 提现密码配置
 	SiteConfigKeyNegativeAgentCommissionAutoAudit SiteConfigKey = "negative_agent_commission_auto_audit"    // 代理负佣金自动审核配置
+	SiteConfigKeySmsProviderOrder                 SiteConfigKey = "sms_provider_order"                      // 	短信厂商排序
 )
 
 func (k SiteConfigKey) String() string {
