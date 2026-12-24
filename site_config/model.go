@@ -291,7 +291,8 @@ type Config struct {
 
 // DefaultRechargeChannelConfig 充值默认支付通道开关配置
 type DefaultRechargeChannelConfig struct {
-	Strategy DefaultRechargeChannelType `json:"strategy"` // 模式
+	Strategy              DefaultRechargeChannelType `json:"strategy"`                          // 模式
+	RechargeWaterMultiple decimal.Decimal            `json:"recharge_water_multiple,omitempty"` // 全局默认充值稽核倍数
 }
 
 // NegativeProfitAgentAutoAuditConfig 代理负盈利佣金自动审核配置
