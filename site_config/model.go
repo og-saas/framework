@@ -291,8 +291,42 @@ type Config struct {
 
 // DefaultRechargeChannelConfig 充值默认支付通道开关配置
 type DefaultRechargeChannelConfig struct {
-	Strategy              DefaultRechargeChannelType `json:"strategy"`                          // 模式
-	RechargeWaterMultiple decimal.Decimal            `json:"recharge_water_multiple,omitempty"` // 全局默认充值稽核倍数
+
+	// 充值相关
+	Strategy                   DefaultRechargeChannelType         `json:"strategy"`                      // 模式
+	RechargeWaterMultiple      *decimal.Decimal                   `json:"recharge_water_multiple"`       // 全局默认充值稽核倍数
+	RechargeCurrencyCodeConfig map[string]*RechargeCurrencyConfig `json:"recharge_currency_code_config"` // 充值币种配置，键为币种代码
+
+	// 提现相关
+	WithdrawFeeDeductStatus    consts.StatusType                  `json:"withdraw_fee_deduct_status"`    // 提现手续费减免 // 1-启用 2-关闭
+	WithdrawFeeDeductConfig    WithdrawFeeDeductConfig            `json:"withdraw_fee_deduct_config"`    // 提现手续费减免配置
+	WithdrawCurrencyCodeConfig map[string]*WithdrawCurrencyConfig `json:"withdraw_currency_code_config"` // 提现币种配置，键为币种代码
+}
+
+// RechargeCurrencyConfig 充值币种配置。
+type RechargeCurrencyConfig struct {
+	MinAmount      decimal.Decimal `json:"min_amount"`       // 最小金额 0不限制
+	MaxAmount      decimal.Decimal `json:"max_amount"`       // 最大金额 0不限制
+	DailyMaxAmount decimal.Decimal `json:"daily_max_amount"` // 每日最高限额 0不限制
+	SingleFixedFee decimal.Decimal `json:"single_fixed_fee"` // 单笔固定手续费 大于等于0
+	FeeRatio       decimal.Decimal `json:"fee_ratio"`        // 手续费比例 大于等于0
+}
+
+// WithdrawCurrencyConfig 提现币种配置。
+type WithdrawCurrencyConfig struct {
+	MinAmount            decimal.Decimal `json:"min_amount"`              // 最小金额 0不限制
+	MaxAmount            decimal.Decimal `json:"max_amount"`              // 最大金额 0不限制
+	DailyMaxAmount       decimal.Decimal `json:"daily_max_amount"`        // 每日最高限额 0不限制
+	SingleFixedFee       decimal.Decimal `json:"single_fixed_fee"`        // 单笔固定手续费 大于等于0
+	FeeRatio             decimal.Decimal `json:"fee_ratio"`               // 手续费比例 大于等于0
+	MinAllRechargeAmount decimal.Decimal `json:"min_all_recharge_amount"` // 累计最低提现额 0不限制 会员累计达到该金额后才允许提现
+	MaxWithdrawTimes     int             `json:"max_withdraw_times"`      // 同时最高提现笔数 限制会员同时存在的待处理/审核中提现订单数量
+}
+
+type WithdrawFeeDeductConfig struct {
+	Type        uint32          `json:"type"`         // 减免规则 1-首次提款减免
+	DeductRate  decimal.Decimal `json:"deduct_rate"`  // 减免百分比 50 - 50%
+	DeductLimit decimal.Decimal `json:"deduct_limit"` // 减免上限 平台币
 }
 
 // NegativeProfitAgentAutoAuditConfig 代理负盈利佣金自动审核配置
