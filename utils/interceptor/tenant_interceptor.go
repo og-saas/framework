@@ -107,7 +107,7 @@ func TenantUnaryClientWithMetadataInterceptor() grpc.UnaryClientInterceptor {
 
 		siteId := tenant.GetTenantId(ctx)
 		if siteId == tenant.Default {
-			logx.WithContext(ctx).Errorf("tenantId is not set , method:%s", method)
+			logx.WithContext(ctx).Debugf("tenantId is not set , method:%s", method)
 		}
 
 		md.Set(metadatakey.TenantIdMetadataKey, cast.ToString(siteId))
@@ -136,7 +136,7 @@ func TenantUnaryClientInterceptor() grpc.UnaryClientInterceptor {
 
 		siteId := tenant.GetTenantId(ctx)
 		if siteId == tenant.Default {
-			logx.WithContext(ctx).Errorf("tenantId is not set , method:%s", method)
+			logx.WithContext(ctx).Debugf("tenantId is not set , method:%s", method)
 		}
 
 		md.Set(metadatakey.TenantIdMetadataKey, cast.ToString(siteId))
@@ -165,7 +165,7 @@ func TenantStreamClientInterceptor() grpc.StreamClientInterceptor {
 
 		siteId := tenant.GetTenantId(ctx)
 		if siteId == tenant.Default {
-			logx.WithContext(ctx).Errorf("tenantId is not set , method:%s", method)
+			logx.WithContext(ctx).Debugf("tenantId is not set , method:%s", method)
 		}
 
 		md.Set(metadatakey.TenantIdMetadataKey, cast.ToString(siteId))
