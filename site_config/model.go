@@ -1,6 +1,8 @@
 package site_config
 
 import (
+	"encoding/json"
+
 	"github.com/og-saas/framework/utils"
 	"github.com/og-saas/framework/utils/consts"
 	commonv1 "github.com/og-saas/proto/pb/common/v1"
@@ -293,14 +295,64 @@ type Config struct {
 type DefaultRechargeChannelConfig struct {
 
 	// 充值相关
-	Strategy                   DefaultRechargeChannelType         `json:"strategy"`                      // 模式
-	RechargeWaterMultiple      *decimal.Decimal                   `json:"recharge_water_multiple"`       // 全局默认充值稽核倍数
-	RechargeCurrencyCodeConfig map[string]*RechargeCurrencyConfig `json:"recharge_currency_code_config"` // 充值币种配置，键为币种代码
+	Strategy                   DefaultRechargeChannelType `json:"strategy"`                      // 模式
+	RechargeWaterMultiple      *decimal.Decimal           `json:"recharge_water_multiple"`       // 全局默认充值稽核倍数
+	RechargeCurrencyCodeConfig RechargeCurrencyCodeConfig `json:"recharge_currency_code_config"` // 充值币种配置，键为币种代码
 
 	// 提现相关
 	WithdrawFeeDeductStatus    consts.StatusType                  `json:"withdraw_fee_deduct_status"`    // 提现手续费减免 // 1-启用 2-关闭
 	WithdrawFeeDeductConfig    WithdrawFeeDeductConfig            `json:"withdraw_fee_deduct_config"`    // 提现手续费减免配置
 	WithdrawCurrencyCodeConfig map[string]*WithdrawCurrencyConfig `json:"withdraw_currency_code_config"` // 提现币种配置，键为币种代码
+}
+
+type RechargeCurrencyCodeConfig map[string]*RechargeCurrencyConfig
+
+func (c *RechargeCurrencyCodeConfig) UnmarshalJSON(data []byte) error {
+	var raw map[string]json.RawMessage
+	if err := json.Unmarshal(data, &raw); err != nil {
+		return err
+	}
+
+	result := make(RechargeCurrencyCodeConfig, len(raw))
+
+	for k, v := range raw {
+		if k == "default_language" {
+			continue
+		}
+		var cfg RechargeCurrencyConfig
+		if err := json.Unmarshal(v, &cfg); err != nil {
+			return err
+		}
+		result[k] = &cfg
+	}
+
+	*c = result
+	return nil
+}
+
+type WithdrawCurrencyCodeConfig map[string]*WithdrawCurrencyConfig
+
+func (c *WithdrawCurrencyCodeConfig) UnmarshalJSON(data []byte) error {
+	var raw map[string]json.RawMessage
+	if err := json.Unmarshal(data, &raw); err != nil {
+		return err
+	}
+
+	result := make(WithdrawCurrencyCodeConfig, len(raw))
+
+	for k, v := range raw {
+		if k == "default_language" {
+			continue
+		}
+		var cfg WithdrawCurrencyConfig
+		if err := json.Unmarshal(v, &cfg); err != nil {
+			return err
+		}
+		result[k] = &cfg
+	}
+
+	*c = result
+	return nil
 }
 
 // RechargeCurrencyConfig 充值币种配置。
