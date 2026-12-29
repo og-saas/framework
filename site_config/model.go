@@ -300,9 +300,9 @@ type DefaultRechargeChannelConfig struct {
 	RechargeCurrencyCodeConfig RechargeCurrencyCodeConfig `json:"recharge_currency_code_config"` // 充值币种配置，键为币种代码
 
 	// 提现相关
-	WithdrawFeeDeductStatus    consts.StatusType                  `json:"withdraw_fee_deduct_status"`    // 提现手续费减免 // 1-启用 2-关闭
-	WithdrawFeeDeductConfig    WithdrawFeeDeductConfig            `json:"withdraw_fee_deduct_config"`    // 提现手续费减免配置
-	WithdrawCurrencyCodeConfig map[string]*WithdrawCurrencyConfig `json:"withdraw_currency_code_config"` // 提现币种配置，键为币种代码
+	WithdrawFeeDeductStatus    consts.StatusType          `json:"withdraw_fee_deduct_status"`    // 提现手续费减免 // 1-启用 2-关闭
+	WithdrawFeeDeductConfig    WithdrawFeeDeductConfig    `json:"withdraw_fee_deduct_config"`    // 提现手续费减免配置
+	WithdrawCurrencyCodeConfig WithdrawCurrencyCodeConfig `json:"withdraw_currency_code_config"` // 提现币种配置，键为币种代码
 }
 
 type RechargeCurrencyCodeConfig map[string]*RechargeCurrencyConfig
